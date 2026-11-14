@@ -52,7 +52,7 @@ kotlin {
             implementation(libs.sqldelight.runtime)
             implementation(libs.sqldelight.coroutines)
         }
-        iosMain.dependencies {
+        findByName("iosMain")?.dependencies {
             implementation(libs.sqldelight.native.driver)
         }
         desktopMain.dependencies {

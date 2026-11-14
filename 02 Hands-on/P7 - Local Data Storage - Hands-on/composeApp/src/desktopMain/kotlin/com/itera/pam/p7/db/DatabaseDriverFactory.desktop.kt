@@ -2,15 +2,19 @@ package com.itera.pam.p7.db
 
 import app.cash.sqldelight.db.SqlDriver
 import app.cash.sqldelight.driver.jdbc.sqlite.JdbcSqliteDriver
+import java.io.File
 
 actual class DatabaseDriverFactory {
     actual fun createDriver(): SqlDriver {
-        // Driver JDBC SQLite tidak otomatis membuat tabel — kita harus
-        // memanggil AppDatabase.Schema.create(driver) secara manual sekali
-        // sebelum digunakan (berbeda dari AndroidSqliteDriver/NativeSqliteDriver
-        // yang sudah menangani ini secara otomatis lewat parameter `schema`).
-        val driver: SqlDriver = JdbcSqliteDriver(JdbcSqliteDriver.IN_MEMORY)
-        AppDatabase.Schema.create(driver)
+        // Menggunakan file SQLite lokal di build/catatan.db agar data tetap persisten
+        // lintas restart aplikasi Desktop (offline-first).
+        val dbFile = File("build/catatan.db")
+        dbFile.parentFile?.mkdirs()
+        val alreadyExists = dbFile.exists()
+        val driver: SqlDriver = JdbcSqliteDriver("jdbc:sqlite:${dbFile.absolutePath}")
+        if (!alreadyExists) {
+            AppDatabase.Schema.create(driver)
+        }
         return driver
     }
 }
