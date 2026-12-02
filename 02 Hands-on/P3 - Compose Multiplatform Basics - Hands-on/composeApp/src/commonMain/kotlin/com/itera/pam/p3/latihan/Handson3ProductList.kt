@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Card
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -44,9 +46,9 @@ fun ProdukItem(produk: Produk) {
 }
 
 @Composable
-fun Handson3Screen() {
-    Column {
-        daftarProdukContoh.forEach { produk ->
+fun Handson3Screen(modifier: Modifier = Modifier) {
+    LazyColumn(modifier = modifier.fillMaxWidth()) {
+        items(daftarProdukContoh) { produk ->
             ProdukItem(produk)
         }
     }

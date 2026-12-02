@@ -38,12 +38,13 @@ fun App() {
         var screen by remember { mutableStateOf(Screen.Menu) }
 
         Surface(modifier = Modifier.fillMaxSize()) {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(16.dp)
-                    .verticalScroll(rememberScrollState())
-            ) {
+            val baseModifier = Modifier.fillMaxSize().padding(16.dp)
+            val columnModifier = if (screen == Screen.Latihan3) {
+                baseModifier
+            } else {
+                baseModifier.verticalScroll(rememberScrollState())
+            }
+            Column(modifier = columnModifier) {
                 if (screen != Screen.Menu) {
                     Button(onClick = { screen = Screen.Menu }) { Text("< Kembali ke Menu") }
                 }
@@ -60,7 +61,7 @@ fun App() {
                     Screen.Solusi1 -> Handson1ScreenSolusi()
                     Screen.Latihan2 -> Handson2Screen()
                     Screen.Solusi2 -> Handson2ScreenSolusi()
-                    Screen.Latihan3 -> Handson3Screen()
+                    Screen.Latihan3 -> Handson3Screen(modifier = Modifier.weight(1f))
                     Screen.Solusi3 -> Handson3ScreenSolusi()
                 }
             }
