@@ -40,7 +40,14 @@ Lengkapi `UserListStateHolder.load()` agar mengubah `_state` menjadi `Loading` â
 Tampilkan `UiState` di Compose: `CircularProgressIndicator()` saat Loading, `LazyColumn` daftar user saat Success, pesan error + tombol "Coba Lagi" saat Error.
 
 - **Catatan:** fungsi ini sengaja belum menampilkan apa-apa selain placeholder sebelum semua TODO dilengkapi.
-- **Konsep:** `LaunchedEffect`, `collectAsState`, `rememberCoroutineScope`, smart-cast pada `sealed class`.
+- **Konsep:** `LaunchedEffect`, `collectAsState`, `rememberCoroutineScope`, smart-cast pada `sealed interface`.
+
+## Tantangan & Verifikasi Mode Pesawat
+
+- **`Handson1KtorClient.kt` & `Handson2Repository.kt`**: dilengkapi dengan `HttpTimeout(requestTimeoutMillis = 10_000)`, `expectSuccess = true`, `sealed interface UiState` (menggantikan `sealed class UiState`), penangkapan ulang `CancellationException`, serta pemetaan pesan galat lewat `pesanUntuk(e)`.
+- **Verifikasi Emulator Android**:
+  - Online: `screenshots/app_latihan3_sukses.png` menampilkan daftar user dari JSONPlaceholder (`/users`).
+  - Mode pesawat: `screenshots/app_latihan3_error.png` menampilkan pesan `"Tidak bisa terhubung. Periksa internet."` dari `pesanUntuk` beserta tombol `"Coba Lagi"`, dan daftar kembali termuat saat internet diaktifkan lagi.
 
 ## Troubleshooting
 

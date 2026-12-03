@@ -10,6 +10,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import io.ktor.client.plugins.ClientRequestException
+import io.ktor.client.plugins.HttpRequestTimeoutException
+import io.ktor.client.plugins.ServerResponseException
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -19,14 +23,25 @@ import kotlinx.coroutines.flow.asStateFlow
 // lalu buat state holder sederhana yang merepresentasikan status pengambilan
 // data: Loading / Success / Error.
 
+fun pesanUntuk(e: Throwable): String = when (e) {
+    is HttpRequestTimeoutException -> "Server terlalu lama menjawab. Coba lagi."
+    is ClientRequestException -> if (e.response.status.value == 404) {
+        "Data pengguna tidak ditemukan."
+    } else {
+        "Permintaan ditolak server."
+    }
+    is ServerResponseException -> "Server sedang bermasalah. Coba lagi nanti."
+    else -> "Tidak bisa terhubung. Periksa internet."
+}
+
 class UserRepository {
     suspend fun getUsers(): List<RemoteUser> = fetchUsers()
 }
 
-sealed class UiState {
-    data object Loading : UiState()
-    data class Success(val users: List<RemoteUser>) : UiState()
-    data class Error(val message: String) : UiState()
+sealed interface UiState {
+    data object Loading : UiState
+    data class Success(val users: List<RemoteUser>) : UiState
+    data class Error(val message: String) : UiState
 }
 
 class UserListStateHolder(
@@ -40,8 +55,10 @@ class UserListStateHolder(
         try {
             val users = repository.getUsers()
             _state.value = UiState.Success(users)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
-            _state.value = UiState.Error(e.message ?: "Terjadi kesalahan")
+            _state.value = UiState.Error(pesanUntuk(e))
         }
     }
 }
