@@ -49,4 +49,18 @@ class CounterTest {
         // Assert
         assertEquals(0, counter.value.value)
     }
+
+    @Test
+    fun decrementMengurangiNilaiJikaDiAtasNol() {
+        // Arrange
+        val counter = Counter()
+        counter.increment()
+        counter.increment()
+
+        // Act
+        counter.decrement()
+
+        // Assert
+        assertEquals(1, counter.value.value)
+    }
 }

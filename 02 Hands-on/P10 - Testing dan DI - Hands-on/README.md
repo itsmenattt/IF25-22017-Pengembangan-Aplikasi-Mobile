@@ -19,7 +19,8 @@ Belum ada slide untuk pertemuan ini, jadi materi & latihan di sini diturunkan la
 2. Untuk melihat layar instruksional (opsional): jalankan seperti biasa — **Android** (configuration `composeApp`) atau **Desktop** (`./gradlew :composeApp:run`).
 3. Untuk mengerjakan latihan sungguhannya: buka file test di `composeApp/src/commonTest/kotlin/com/itera/pam/p11/latihan/`, lengkapi bagian `TODO`.
 4. Jalankan test lewat IDE (klik ikon ▶️ di sebelah nama class/fungsi test) atau dari terminal: `./gradlew :composeApp:desktopTest` (menjalankan test commonTest lewat target desktop/JVM — paling cepat, tidak perlu emulator).
-5. Bandingkan dengan versi lengkap di `composeApp/src/commonTest/kotlin/com/itera/pam/p11/solusi/` jika stuck.
+5. Ukur code coverage dengan plugin Kover: `gradle :composeApp:koverLog :composeApp:koverHtmlReport` (laporan HTML tersimpan di `composeApp/build/reports/kover/html/index.html`).
+6. Bandingkan dengan versi lengkap di `composeApp/src/commonTest/kotlin/com/itera/pam/p11/solusi/` jika stuck.
 
 ## Daftar Latihan
 

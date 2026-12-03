@@ -7,6 +7,7 @@ plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
+    alias(libs.plugins.kover)
 }
 
 kotlin {
@@ -32,6 +33,7 @@ kotlin {
 
     sourceSets {
         val desktopMain by getting
+        val desktopTest by getting
 
         androidMain.dependencies {
             implementation(compose.preview)
@@ -57,6 +59,11 @@ kotlin {
             implementation(kotlin("test"))
             implementation(libs.kotlinx.coroutines.test)
             implementation(libs.koin.test)
+        }
+        desktopTest.dependencies {
+            implementation(compose.desktop.currentOs)
+            @OptIn(org.jetbrains.compose.ExperimentalComposeLibrary::class)
+            implementation(compose.uiTest)
         }
     }
 }
@@ -99,6 +106,22 @@ compose.desktop {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
             packageName = "HandsOnP11"
             packageVersion = "1.0.0"
+        }
+    }
+}
+
+kover {
+    reports {
+        filters {
+            excludes {
+                packages("handson_p11_testing_di.composeapp.generated.resources")
+                classes(
+                    "*ComposableSingletons*",
+                    "com.itera.pam.p11.MainActivity*",
+                    "com.itera.pam.p11.MainKt*",
+                    "com.itera.pam.p11.MainViewControllerKt*",
+                )
+            }
         }
     }
 }

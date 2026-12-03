@@ -4,6 +4,7 @@ import com.itera.pam.p11.ClockProvider
 import com.itera.pam.p11.SessionLogger
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.time.Duration.Companion.seconds
 import kotlin.time.TestTimeSource
 import kotlin.time.TimeSource
@@ -27,5 +28,15 @@ class SessionLoggerTest {
         fakeClock.source += 5.seconds
 
         assertEquals(5.seconds, logger.endSession())
+    }
+
+    @Test
+    fun endSessionSebelumStartSessionMelemparIllegalStateException() {
+        val fakeClock = FakeClockProvider()
+        val logger = SessionLogger(fakeClock)
+
+        assertFailsWith<IllegalStateException> {
+            logger.endSession()
+        }
     }
 }
