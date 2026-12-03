@@ -19,13 +19,16 @@ import com.itera.pam.p10.GEMINI_BASE_URL
 import com.itera.pam.p10.GEMINI_MODEL
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
+import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
+import io.ktor.client.request.parameter
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
 import io.ktor.http.ContentType
 import io.ktor.http.contentType
 import io.ktor.http.isSuccess
 import io.ktor.serialization.kotlinx.json.json
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -59,7 +62,11 @@ class RealAiRepository(
         install(ContentNegotiation) {
             json(Json { ignoreUnknownKeys = true })
         }
-    }
+        install(HttpTimeout) {
+            requestTimeoutMillis = 15_000
+        }
+    },
+    private val apiKey: String = GEMINI_API_KEY,
 ) : AiRepository {
 
     override suspend fun ask(prompt: String): Result<String> {
@@ -67,8 +74,9 @@ class RealAiRepository(
             val requestBody = GeminiRequest(
                 contents = listOf(GeminiContent(parts = listOf(GeminiPart(text = prompt))))
             )
-            val url = "$GEMINI_BASE_URL/$GEMINI_MODEL:generateContent?key=$GEMINI_API_KEY"
+            val url = "$GEMINI_BASE_URL/$GEMINI_MODEL:generateContent"
             val response = client.post(url) {
+                parameter("key", apiKey)
                 contentType(ContentType.Application.Json)
                 setBody(requestBody)
             }
@@ -82,6 +90,8 @@ class RealAiRepository(
             } else {
                 Result.success(text)
             }
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Result.failure(e)
         }
