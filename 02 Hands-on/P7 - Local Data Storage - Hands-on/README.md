@@ -18,7 +18,7 @@ Belum ada slide untuk pertemuan ini — materi & latihan di sini diturunkan lang
 2. **Penting:** sync pertama akan men-generate kelas Kotlin `AppDatabase` dari file `.sq` di `composeApp/src/commonMain/sqldelight/`. Kalau `AppDatabase`/`Catatan`/`Preferensi` muncul "unresolved reference" di editor, coba re-sync Gradle atau jalankan `./gradlew :composeApp:generateCommonMainAppDatabaseInterface` secara manual.
 3. Pilih salah satu run configuration:
    - **Android** — pilih configuration `composeApp`, pilih emulator/device, klik ▶️ (atau `./gradlew :composeApp:installDebug`).
-   - **Desktop** — jalankan `./gradlew :composeApp:run` dari terminal (paling cepat untuk coba-coba tanpa emulator). Catatan: driver desktop di sini pakai SQLite **in-memory**, jadi data akan reset setiap kali proses desktop di-restart — ini keterbatasan starter project, bukan bug; untuk uji "data tetap ada setelah restart" yang sesungguhnya, uji di Android/iOS.
+   - **Desktop** — jalankan `./gradlew :composeApp:run` dari terminal. Driver desktop pada [`DatabaseDriverFactory.desktop.kt`](composeApp/src/desktopMain/kotlin/com/itera/pam/p7/db/DatabaseDriverFactory.desktop.kt) telah diubah memakai file SQLite lokal `build/catatan.db` (bukan lagi `IN_MEMORY`), sehingga data tetap bertahan antar-restart aplikasi Desktop.
    - **iOS** *(khusus Mac + Xcode)* — proyek ini tidak menyertakan folder `iosApp/` (proyek Xcode). Buat proyek baru lewat [kmp.jetbrains.com](https://kmp.jetbrains.com), lalu salin isi `composeApp/src/` dari folder ini ke proyek barumu.
 4. Di layar Menu (`App.kt`), pilih Latihan 1-3 atau Solusi 1-3.
 5. Buka file di `composeApp/src/commonMain/kotlin/.../latihan/`, lengkapi bagian `TODO`, lalu jalankan ulang untuk melihat hasilnya.
@@ -40,7 +40,10 @@ Lengkapi `CatatanRepository` (`getAll()`, `tambah()`, `hapus()`) yang membungkus
 Pakai `CatatanRepository` dari Latihan 2 untuk menampilkan `LazyColumn` catatan + form tambah + tombol hapus.
 
 - **Catatan:** layar ini sengaja hanya menampilkan placeholder sebelum semua TODO dilengkapi.
-- **Konsep:** `collectAsState`, `LazyColumn`/`items`, offline-first (data tetap ada tanpa koneksi internet).
+- **Verifikasi Offline Android & Persistensi File Desktop:**
+  - **Android (mode pesawat, [`screenshots/app_android_offline.png`](screenshots/app_android_offline.png)):** dua catatan (`Wi-Fi Labtek` dan `Proyektor GKU 1`) tetap tampil setelah aplikasi ditutup paksa (`am force-stop`) dan dibuka kembali dalam mode pesawat.
+  - **Desktop (`build/catatan.db`):** eksekusi dua proses JVM terpisah memverifikasi `REOPEN_PREF=1` dan kedua baris `Catatan` bertahan pada berkas `build/catatan.db` (`20.480` byte).
+- **Konsep:** `remember`, `collectAsState`, `LazyColumn`/`items`, offline-first (data tetap ada tanpa koneksi internet).
 
 ## Troubleshooting
 

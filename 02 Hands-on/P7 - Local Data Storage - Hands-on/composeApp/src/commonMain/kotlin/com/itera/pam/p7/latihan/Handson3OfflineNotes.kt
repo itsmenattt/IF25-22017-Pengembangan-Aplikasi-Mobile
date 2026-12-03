@@ -32,7 +32,7 @@ import com.itera.pam.p7.db.AppDatabase
 @Composable
 fun Handson3Screen(database: AppDatabase) {
     val repository = remember { CatatanRepository(database) }
-    val catatanList by repository.getAll().collectAsState(initial = emptyList())
+    val catatanList by remember { repository.getAll() }.collectAsState(initial = emptyList())
     var judul by remember { mutableStateOf("") }
     var isi by remember { mutableStateOf("") }
 
