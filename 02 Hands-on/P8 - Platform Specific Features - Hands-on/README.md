@@ -56,3 +56,20 @@ Belum ada slide PDF untuk pertemuan ini — materi diturunkan langsung dari RPS 
 - [Kotlin Multiplatform — Expect/Actual Declarations](https://kotlinlang.org/docs/multiplatform-expect-actual.html)
 - [Koin — Kotlin Multiplatform](https://insert-koin.io/docs/reference/koin-mp/kmp)
 - [Koin — Compose Multiplatform](https://insert-koin.io/docs/reference/koin-compose/compose)
+
+## Hasil Pengerjaan & Pengujian (Pertemuan 8)
+
+- **Latihan 1 (`Handson1Vibrate.kt`)**: tombol memanggil `vibrate()` (`expect`/`actual`). Di Android emulator API 35 status menampilkan `Status: vibrate() dipanggil di Android 35`; di Desktop JVM fungsi berjalan aman sebagai no-op sambil mencetak pesan ke stdout.
+- **Latihan 2 (`Handson2Permission.kt`, `TombolFoto.kt`, `BukaPengaturan.kt`, `AndroidManifest.xml`)**:
+  - Mendeklarasikan `<uses-permission android:name="android.permission.CAMERA" />` dan `<uses-permission android:name="android.permission.VIBRATE" />` di manifest Android.
+  - Mengimplementasikan `TombolFoto` (izin runtime `RequestPermission` + `TakePicturePreview`) beserta tombol `Buka Pengaturan` (`Settings.ACTION_APPLICATION_DETAILS_SETTINGS`) yang dijahit lewat `expect/actual @Composable fun KameraBuktiSection(...)`.
+  - Menguji 3 jalur izin di emulator Android API 35 (ulang dialog lewat `pm clear`):
+    1. **Diizinkan** (`screenshots/app_latihan2_diizinkan.png`, `screenshots/p8_jalur1_diizinkan.mp4`): dialog izin kamera disetujui, kamera terbuka, lalu foto thumbnail tampil beserta label `Foto diterima: 174x232 px` dan status izin berubah menjadi `DIBERIKAN`.
+    2. **Ditolak sekali** (`screenshots/app_latihan2_ditolak1.png`, `screenshots/p8_jalur2_ditolak_sekali.mp4`): dialog ditolak sekali, tampil pesan sopan `"Tanpa foto, laporan tetap terkirim."` dan tombol `Buka Pengaturan`.
+    3. **Ditolak dua kali & buka pengaturan** (`screenshots/app_latihan2_ditolak2.png`, `screenshots/app_latihan2_pengaturan.png`, `screenshots/p8_jalur3_ditolak_permanen.mp4`): setelah ditolak dua kali dialog sistem tidak muncul lagi saat tombol diketuk; mengetuk `Buka Pengaturan` langsung membuka halaman *App info* aplikasi di pengaturan Android.
+- **Latihan 3 (`Handson3Di.kt`)**: menggunakan `koinInject<GreetingRepository>()` untuk menampilkan `Halo dari GreetingRepository (disuntik oleh Koin)!` di Android (`screenshots/app_latihan3_android.png`) dan Desktop (`screenshots/app_desktop_p8.png`).
+
+| Bukti Android Latihan 1 | Bukti Izin Diizinkan + Foto | Bukti Ditolak + Pengaturan | Bukti Desktop JVM |
+| :---: | :---: | :---: | :---: |
+| ![Latihan 1 Android](screenshots/app_latihan1_android.png) | ![Latihan 2 Diizinkan](screenshots/app_latihan2_diizinkan.png) | ![Latihan 2 Ditolak](screenshots/app_latihan2_ditolak1.png) | ![Desktop P8](screenshots/app_desktop_p8.png) |
+
